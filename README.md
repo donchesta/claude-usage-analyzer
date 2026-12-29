@@ -19,3 +19,5 @@ The script scans nested JSONL files. It counts the first valid assistant usage r
 Token fields are separate raw counts. They cannot tell you your subscription limit or bill. The report omits prompts, paths, session IDs and tool arguments. Tool names may still identify private integrations. Check before sharing.
 
 Run python3 -m unittest to test with synthetic data. If reporting a parsing issue, include a fictional example and never attach private logs. MIT licensed.
+
+[Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [MIT](LICENSE)
