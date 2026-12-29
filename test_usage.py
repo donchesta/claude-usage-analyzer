@@ -1,5 +1,7 @@
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from usage import summarize
@@ -29,3 +31,27 @@ class Usage(unittest.TestCase):
     def test_missing_ids(self):
         self.log.write_text('{"type":"assistant","message":{"usage":{}}}\n' * 2)
         self.assertEqual(summarize(self.root)["turns"], 2)
+
+    def test_cli_directory_found(self):
+        script = Path(__file__).with_name("usage.py")
+        empty = subprocess.run(
+            [sys.executable, str(script), str(self.root)],
+            text=True, capture_output=True, check=False,
+        )
+        self.assertEqual(empty.returncode, 0, empty.stderr)
+        self.assertEqual(empty.stderr, "")
+        empty_data = json.loads(empty.stdout)
+        self.assertIs(empty_data["directory_found"], True)
+        self.assertEqual(empty_data["turns"], 0)
+        self.assertEqual(empty_data["skipped"], 0)
+
+        missing = subprocess.run(
+            [sys.executable, str(script), str(self.root / "missing")],
+            text=True, capture_output=True, check=False,
+        )
+        self.assertEqual(missing.returncode, 0, missing.stderr)
+        self.assertIn("No log directory found", missing.stderr)
+        missing_data = json.loads(missing.stdout)
+        self.assertIs(missing_data["directory_found"], False)
+        self.assertEqual(missing_data["turns"], 0)
+        self.assertEqual(missing_data["skipped"], 0)
