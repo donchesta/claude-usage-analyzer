@@ -65,7 +65,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.days is not None and args.days <= 0:
         parser.error("--days must be positive")
-    if not args.root.is_dir():
+    directory_found = args.root.is_dir()
+    if not directory_found:
         print("No log directory found", file=sys.stderr)
     cutoff = datetime.now(timezone.utc).timestamp() - 86400 * args.days if args.days else None
-    print(json.dumps(summarize(args.root, cutoff), indent=2, sort_keys=True))
+    result = summarize(args.root, cutoff)
+    result["directory_found"] = directory_found
+    print(json.dumps(result, indent=2, sort_keys=True))

@@ -10,7 +10,7 @@ Download or clone this repository and run from its directory.
     python3 usage.py --days 7
     python3 usage.py /path/to/logs > report.json
 
-The included fictional example produces one turn, 80 input tokens, 21 output tokens, 400 cache-read tokens and one Read call. The default directory is ~/.claude/projects. Missing directories produce a warning and zero totals.
+The included fictional example produces one turn, 80 input tokens, 21 output tokens, 400 cache-read tokens and one Read call. The default directory is ~/.claude/projects. Missing directories produce a warning on stderr and zero totals. The CLI JSON includes a boolean `directory_found` field so scripts can distinguish a missing directory from a valid empty one.
 
 ## Interpret the report
 
